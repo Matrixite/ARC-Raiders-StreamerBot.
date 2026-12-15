@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Matrixite — ARC loadout</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:transparent;color:#f4e9cb;font-family:Arial,sans-serif} .panel{position:relative;margin:8px;padding:14px 18px 12px;width:464px;height:204px;background:linear-gradient(125deg,rgba(20,34,36,.98),rgba(12,23,25,.94));border:1px solid #526765;border-radius:8px;overflow:hidden} .stripes{display:flex;position:absolute;top:0;right:20px;gap:4px;transform:skew(-24deg)}.stripes i{width:12px;height:6px;background:#e6bf63}.stripes i:nth-child(2){background:#dc6b5e}.stripes i:nth-child(3){background:#74a8cb}header{font-size:10px;letter-spacing:2px;color:#9bb4b1;font-weight:bold}h1{font-size:19px;margin:7px 0 8px;letter-spacing:1.1px}.slot{display:flex;align-items:center;gap:12px;border-top:1px solid #344b4b;padding:9px 0;min-height:50px}.num{font: bold 16px monospace;color:#e6bf63;border:1px solid #62716b;padding:6px;border-radius:4px}.name{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:355px}.meta{color:#9bb4b1;font-size:10px;letter-spacing:1px;margin-top:3px}footer{font-size:10px;color:#a9b8b1;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.warn{color:#e6bf63}.flash{animation:flash .65s ease-out}@keyframes flash{from{background:#59624a}to{background:transparent}}
+</style><body><main class="panel"><div class="stripes"><i></i><i></i><i></i></div><header>ARC RAIDERS / MATRIXITE · V2</header><h1>WEAPON LOADOUT</h1><div class="slot" id="slot0"><span class="num">01</span><div><div class="name" id="name0">Awaiting sync</div><div class="meta" id="meta0">EQUIPPED WEAPON 1</div></div></div><div class="slot" id="slot1"><span class="num">02</span><div><div class="name" id="name1">—</div><div class="meta" id="meta1">EQUIPPED WEAPON 2</div></div></div><footer id="status">Waiting for ARC Tracker · not live weapon switching</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+let last=null, readAt=null;
+function render(data){
+ if(!data||typeof data!=='object')return;
+ if(data.error){$('status').textContent=String(data.error)+' · last known data';$('status').className='warn';return;}
+ const loadout=data.loadout;
+ const items=loadout?.items;
+ if(!items||typeof items!=='object'||Array.isArray(items)){ $('status').textContent='Loadout unavailable · last known data';$('status').className='warn';return; }
+ const weapons=items.weapons;
+ if(weapons!=null&&!Array.isArray(weapons)){ $('status').textContent='Unexpected weapons data · last known data';$('status').className='warn';return; }
+ const names=(weapons??[]).filter(w=>w&&typeof w.name==='string'&&w.name.trim()).slice(0,2).map(w=>w.name);
+ const time=Date.parse(loadout.readAt??'');
+ if(Number.isFinite(time)&&readAt!==null&&time<readAt)return;
+ readAt=Number.isFinite(time)?time:null;
+ const slots=[names[0]??'EMPTY SLOT',names[1]??'EMPTY SLOT'];
+ slots.forEach((name,i)=>{
+  if(last&&last[i]!==name){const el=$('slot'+i);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
+  $('name'+i).textContent=name;
+  $('meta'+i).textContent='EQUIPPED WEAPON '+(i+1);
+ });
+ last=slots;
+ updateAge(loadout.age??data.age);
+}
+function updateAge(fallback){
+ if(!last)return;
+ if(readAt===null){if(fallback!==undefined){$('status').textContent='Game reading: '+(fallback??'unknown')+' · last synced loadout';$('status').className='warn';}return;}
+ const minutes=Math.max(0,Math.floor((Date.now()-readAt)/60000));
+ $('status').textContent='Game reading: '+(minutes===0?'just now':minutes+' min ago')+' · last synced loadout';
+ $('status').className=minutes>=5?'warn':'';
+}
+window.addEventListener('matrixiteArcWeapons',e=>render(e.detail));
+setInterval(()=>{if(!$('status').textContent.includes('last known data'))updateAge();},10000);
+if(new URLSearchParams(location.search).has('demo'))render({loadout:{readAt:new Date().toISOString(),items:{weapons:[{name:'Ferro I'}]}}});
+</script></body></html>
