@@ -17,9 +17,7 @@ public class CPHInline
     // Change to 1 after an intentional Raider reset.
     private const int MinimumExpectedLevel = 16;
     private const string TitleTemplate =
-        "ARC Raiders | Raider Level {level} | " +
-        "!spawn !chicken !facts !Gambit !Gameinfo " +
-        "!glitch !matrix !sus !Tiktok !topgames !lurk !unlurk";
+        "ARC Raiders | Raider Level {level}";
     private string sessionId;
     private string protocolVersion;
 
