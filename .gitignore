@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.local.json
+config.local.*
+secrets.*
+*.log
+node_modules/
+bin/
+obj/
