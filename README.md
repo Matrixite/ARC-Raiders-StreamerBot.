@@ -4,22 +4,32 @@ Matrixite's unofficial ARC Raiders streaming integrations for Streamer.bot, OBS 
 
 ## Recovered source
 
-- `OBS-Overlays/ARC_Raider_Overlay_V2.html`: raider level, XP progress, sync age and animated level-up alert with embedded chime. Preview with `?preview=1`; double-click the header to test the level-up alert.
-- `OBS-Overlays/ARC_Weapon_Overlay_V2.html`: two weapon slots and last synced loadout age. Preview with `?demo=1`.
+| File | Purpose |
+| --- | --- |
+| `StreamerBot/ARC_Tracker_MCP_Twitch.cs` | MCP-based Raider level and Twitch title updater. |
+| `StreamerBot/ARC_Weapon_Tracker.cs` | Retrieves synced inventory/loadout and sends it to OBS. |
+| `StreamerBot/ARC_Tracker_Profile.cs` | Earlier ARC Tracker profile integration. |
+| `StreamerBot/ARC_Tracker_Profile_Fixed.cs` | Revised profile integration. |
+| `OBS-Overlays/ARC_Raider_Overlay_V2.html` | Raider level, XP progress, sync age and animated level-up alert with embedded chime. |
+| `OBS-Overlays/ARC_Weapon_Overlay_V2.html` | Two weapon display slots and last synced loadout age. |
+| `Browser-Extension/ARC_Tracker_Sync_Bridge_V1_1.user.js` | Violentmonkey bridge for the Stream Deck sync button. |
 
-Add the HTML files as OBS Browser Sources. These overlays receive custom browser events from the Streamer.bot integration; they do not query ARC Tracker themselves. The progression overlay listens for `matrixiteArcProgress` and `matrixiteArcTestLevelUp`; the weapon overlay listens for `matrixiteArcWeapons`.
+## Setup notes
+
+1. Import the desired C# source as a separate Streamer.bot Execute C# Code action; each script defines its own `CPHInline` class. Use your own ARC Tracker credentials locally. For the MCP Twitch action, adjust the minimum expected level to match your account before testing. The earlier profile scripts are retained as historical versions, not additional required actions.
+2. Add the HTML files as OBS Browser Sources. They receive custom browser events rather than querying ARC Tracker directly. The progression overlay listens for `matrixiteArcProgress` and `matrixiteArcTestLevelUp`; the weapon overlay listens for `matrixiteArcWeapons`. Preview the progression overlay with `?preview=1` and the weapon overlay with `?demo=1`. Double-click the progression header in OBS Interact to test the level-up alert.
+3. Install the bridge locally in Violentmonkey. Replace its token placeholder with the token matching your own local Stream Deck bridge service. The userscript alone is not a complete Stream Deck integration.
 
 ## Still to import
 
-- Streamer.bot C# actions (including `ARC_Tracker_MCP_OBS.cs`, Twitch title updater and weapon data action).
+- Original `ARC_Tracker_MCP_OBS.cs` action that feeds the Raider progression overlay.
 - Stream Deck ARC Tracker sync plugin, including countdown and 60-second timer configuration.
-- `ARC_Tracker_Sync_Bridge.user.js` for Violentmonkey.
-- Original packages and any other supporting files.
+- Original packages and any other supporting files not yet recovered.
 
 ## Known limitations
 
-The weapon overlay displays the order of the returned weapons array, not independently verified equipment slot IDs. Weapon position changes or moving weapons to the backpack may not be reflected correctly. Data is last synced, not live. Full end-to-end testing requires the missing integrations.
+The weapon overlay displays the order of the returned weapons array, not independently verified equipment slot IDs. Weapon position changes or moving weapons to the backpack may not be reflected correctly. Data is last synced, not live. The recovered source has not been retested end to end after import.
 
 ## Security
 
-Keep ARC Tracker API credentials and personal configuration out of Git. This is an unofficial community project, not affiliated with Embark Studios or ARC Tracker.
+Keep ARC Tracker API credentials and personal configuration out of Git. The userscript's embedded bridge token was replaced by a placeholder before import. Logs and duplicate downloaded copies are excluded. This is an unofficial community project, not affiliated with Embark Studios or ARC Tracker.
