@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Author": "Matrixite",
+  "Name": "ARC Tracker Sync",
+  "Description": "Manual sync, website cooldown and Streamer.bot overlay refresh.",
+  "Category": "Matrixite ARC Raiders",
+  "CategoryIcon": "assets/action",
+  "Icon": "assets/plugin",
+  "CodePath": "plugin.js",
+  "UUID": "com.matrixite.arcsync",
+  "Version": "3.1.0.0",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Nodejs": {
+    "Version": "24"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.matrixite.arcsync.sync",
+      "Name": "Sync Now",
+      "Icon": "assets/action",
+      "Tooltip": "Request sync and see the remaining website cooldown.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "assets/key",
+          "Title": "OPEN\nSTASH",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "UUID": "com.matrixite.arcsync.refresh",
+      "Name": "Refresh Overlays",
+      "Icon": "assets/action",
+      "Tooltip": "Request both ARC overlay actions immediately, without syncing the website.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "States": [
+        {
+          "Image": "assets/key",
+          "Title": "REFRESH\nOVERLAYS",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,7 @@ Matrixite's unofficial ARC Raiders streaming integrations for Streamer.bot, OBS 
 | `OBS-Overlays/ARC_Raider_Overlay_V2.html` | Raider level, XP progress, sync age and animated level-up alert with embedded chime. |
 | `OBS-Overlays/ARC_Weapon_Overlay_V2.html` | Two weapon display slots and last synced loadout age. |
 | `Browser-Extension/ARC_Tracker_Sync_Bridge_V1_1.user.js` | Violentmonkey bridge for the Stream Deck sync button. |
+| [`Stream-Deck/`](Stream-Deck/) | ARC Tracker Sync V3.1 plugin source and setup notes for Windows. |
 
 ## Setup notes
 
@@ -21,9 +22,10 @@ Matrixite's unofficial ARC Raiders streaming integrations for Streamer.bot, OBS 
 2. Add the HTML files as OBS Browser Sources. They receive custom browser events rather than querying ARC Tracker directly. The progression overlay listens for `matrixiteArcProgress` and `matrixiteArcTestLevelUp`; the weapon overlay listens for `matrixiteArcWeapons`. Preview the progression overlay with `?preview=1` and the weapon overlay with `?demo=1`. Double-click the progression header in OBS Interact to test the level-up alert.
 3. Install the bridge locally in Violentmonkey. Replace its token placeholder with the token matching your own local Stream Deck bridge service. The userscript alone is not a complete Stream Deck integration.
 
+4. See the [Stream Deck setup notes](Stream-Deck/README.md) or [download the V3.1 ZIP](Stream-Deck/Matrixite_Stream_Deck_V3_1_GitHub_Review.zip). Configure the bridge token locally. The 60-second Streamer.bot timer refreshes the overlays from the last available data; it does not sync the game.
+
 ## Still to import
 
-- Stream Deck ARC Tracker sync plugin, including countdown and 60-second timer configuration.
 - Original packages and any other supporting files not yet recovered.
 
 ## Known limitations
